@@ -18,7 +18,7 @@
 * [🌟 O que é o Painel Nutricional?](#-o-que-é-o-painel-nutricional)
 * [🔒 Segurança e Privacidade por Design (LGPD)](#-segurança-e-privacidade-por-design-lgpd)
 * [🧩 Motor Inteligente de Leitura de PDFs](#-motor-inteligente-de-leitura-de-pdfs)
-* [📊 Organização pelos 7 Eixos Temáticos Clínicos](#-organização-pelos-7-eixos-temáticos-clínicos)
+* [📊 Organização pelos 11 Eixos Temáticos Clínicos](#-organização-pelos-11-eixos-temáticos-clínicos)
 * [🚀 Como Usar](#-como-usar)
   * [Opção 1: Direto no Navegador (Web)](#opção-1-direto-no-navegador-web-recomendado)
   * [Opção 2: No Computador (Offline)](#opção-2-no-computador-100-offline)
@@ -74,19 +74,23 @@ Para documentos corridos de orientações nutricionais e metas (como planos alim
 
 ---
 
-## 📊 Organização pelos 7 Eixos Temáticos Clínicos
+## 📊 Organização pelos 11 Eixos Temáticos Clínicos
 
-Tanto os formulários importados quanto as anotações são classificados automaticamente em **7 eixos temáticos com ícones e cores dedicadas**:
+Tanto os formulários importados quanto as anotações são classificados automaticamente em **11 eixos temáticos com ícones e cores dedicadas**:
 
 | Eixo Clínico | Descrição e Foco de Análise |
 | :--- | :--- |
 | 📋 **Histórico & Ponto de Partida** | Dados antropométricos (peso, altura), histórico de saúde, diagnósticos e metas iniciais. |
+| 🔬 **Exames & Dados Laboratoriais** | Hemograma, perfil lipídico, glicemia, ferritina, vitamina D, B12, tireoide e laudos. |
+| 💊 **Medicamentos & Suplementos** | Uso de fármacos, fórmulas manipuladas, creatina, whey e suplementação diária. |
 | 🥗 **Alimentação, Refeições & Rotina** | Refeições do dia a dia, horários, hidratação, substituições e organização prática. |
 | 🍽️ **Apetite, Fome & Saciedade** | Escala de fome, saciedade pós-prandial, fissura por doces e adesão alimentar. |
 | 🩺 **Digestão, Intestino & Sintomas** | Trânsito intestinal, evacuação, queixas de distensão, gases, refluxo ou azia. |
 | ⚡ **Energia, Sono & Treinos** | Qualidade do sono, rendimento físico na musculação/cardio, fadiga e energia matinal. |
 | 🧠 **Comportamento, Emoções & Ansiedade** | Relação com a comida, episódios de culpa, estresse no trabalho e contexto emocional. |
+| ⚠️ **Sinais de Alerta & Cuidados Clínicos** | Sintomas que exigem avaliação médica ou atenção prioritária no acompanhamento. |
 | 💡 **Evolução & Ajustes Solicitados** | Vitórias relatadas pela paciente, desafios enfrentados e pedidos de alteração na dieta. |
+| 📝 **Orientações & Observações Clínicas** | Condutas gerais, recomendações de acompanhamento e observações complementares. |
 
 ---
 
@@ -122,7 +126,7 @@ Se desejar executar localmente no computador, sem necessidade de internet:
 ### 2. Navegação em 4 Abas Clínicas Especializadas
 O prontuário da paciente organiza as informações em 4 visões com propósitos complementares:
 1. 🩺 **Resumo Clínico (Visão Executiva Aberta):** Apresenta o panorama clínico integral da paciente na tela (Ponto de Partida/Baseline, Evolução, Vitórias, Alertas e Conduta) sem caixas colapsadas, permitindo leitura imediata.
-2. 🎯 **Por Eixo Temático (Visual Limpo e Organizado):** Agrupa o histórico nos 7 pilares clínicos com seções **recolhidas por padrão** para manter a tela limpa; basta clicar no eixo desejado para expandir.
+2. 🎯 **Por Eixo Temático (Visual Limpo e Organizado):** Agrupa o histórico nos 11 pilares clínicos com seções **recolhidas por padrão** para manter a tela limpa; basta clicar no eixo desejado para expandir.
 3. 📋 **Por Formulário (Histórico Cronológico):** Permite navegar atendimento a atendimento pelos chips de data (*#1*, *#2*...), com tópicos também **recolhidos por padrão** para consulta pontual.
 4. 📈 **Evolução Comparativa (Linha do Tempo):** Exibe as respostas lado a lado ao longo dos meses, facilitando a visualização de progressos e adesão.
 
