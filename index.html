@@ -2904,6 +2904,15 @@
         padding: 8px 14px !important;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   
   </style>
 
@@ -2999,13 +3008,12 @@
 
     let privacyMode = (localStorage.getItem("painel_privacy_mode") !== "false");
     window.patientFullNameMap = {
-      "T.P.F. (Demonstração)": "Tatiana Prado Fernandes (Demonstração)",
       "T.P.F.": "Tatiana Prado Fernandes",
-      "M.S.A.": "Mariana Souza Alves (Paciente Demo)",
-      "C.O.R.": "Camila Oliveira Rocha (Paciente Demo)",
-      "B.L.M.": "Beatriz Lima Mendes (Paciente Demo)",
-      "F.C.S.": "Fernanda Costa Silva (Paciente Demo)",
-      "J.P.R.": "Juliana Pereira Ribeiro (Paciente Demo)"
+      "M.S.A.": "Mariana Souza Alves",
+      "C.O.R.": "Camila Oliveira Rocha",
+      "B.L.M.": "Beatriz Lima Mendes",
+      "F.C.S.": "Fernanda Costa Silva",
+      "J.P.R.": "Juliana Pereira Ribeiro"
 };
 
     
@@ -3013,12 +3021,12 @@
       const btn = document.getElementById("btnPrivacyToggle");
       if (!btn) return;
       if (privacyMode) {
-        btn.innerHTML = "🔒";
+        btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
         btn.className = "btn-privacy-toggle active";
         btn.title = "Modo Sigilo Ativado (Iniciais). Clique para ver nomes completos.";
         btn.setAttribute("aria-label", "Modo Sigilo Ativado (Iniciais)");
       } else {
-        btn.innerHTML = "🔓";
+        btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>';
         btn.className = "btn-privacy-toggle inactive";
         btn.title = "Modo Sigilo Desativado (Nomes Completos). Clique para ocultar com siglas.";
         btn.setAttribute("aria-label", "Modo Sigilo Desativado (Nomes Completos)");
@@ -3037,7 +3045,7 @@
     } else {
       renderEmptyState();
     }
-      showToast(privacyMode ? "🔒 Sigilo Ativado (Iniciais)" : "🔓 Sigilo Desativado (Nomes Completos)", "🔒");
+      showToast(privacyMode ? "Sigilo ativado (iniciais)" : "Sigilo desativado (nomes completos)", "✓");
     }
 
     
@@ -3087,8 +3095,8 @@
     }
 
 
-    const DEMO_PATIENTS_TEMPLATE = {"T.P.F. (Demonstração)": [{"id": 99001, "uuid": "camila-pre-consulta-2026-10", "paciente": "T.P.F. (Demonstração)", "paciente_id": 99001, "paciente_telefone": "11988887766", "titulo_formulario": "Formulário de Pré-Consulta", "respondido_em": "01/10/2026 19:40", "total_perguntas": 33, "perguntas_respondidas": 32, "perguntas_e_respostas": [{"identificador": "p01", "tipo": "text", "obrigatoria": true, "pergunta": "O que te fez buscar acompanhamento nutricional neste momento? O que você gostaria de melhorar além do peso?", "resposta": "Busco emagrecer de forma sustentável sem efeito sanfona. Quero ter mais disposição matinal, regular meu intestino que sempre foi travado e parar de descontar o estresse do trabalho em doces."}, {"identificador": "p02", "tipo": "text", "obrigatoria": true, "pergunta": "Você tem alguma doença já diagnosticada (De qualquer tipo)?", "resposta": "Não tenho nenhuma doença diagnosticada."}, {"identificador": "p03", "tipo": "text", "obrigatoria": true, "pergunta": "Você tem alguma alergia alimentar, intolerância ou doença celíaca?", "resposta": "Nenhuma alergia severa, mas percebo que leite puro me causa desconforto e gases."}, {"identificador": "p04", "tipo": "text", "obrigatoria": true, "pergunta": "Liste todos medicamentos e suplementos que faz uso", "resposta": "Anticoncepcional oral e vitamina D (2.000 UI)."}, {"identificador": "p05", "tipo": "text", "obrigatoria": true, "pergunta": "Qual é seu peso atual e sua altura? Se tiver um peso que deseja alcançar, pode informar também.", "resposta": "Altura 1,64m e peso atual 71,5 kg. Meta desejada em torno de 63 kg com saúde."}, {"identificador": "p06", "tipo": "text", "obrigatoria": true, "pergunta": "Como é sua rotina na semana?", "resposta": "Acordo 06h15, treino musculação às 06h45. Trabalho das 09h às 19h (híbrido). Chego em casa exausta e costumo pedir delivery se não tiver nada pronto."}, {"identificador": "p07", "tipo": "text", "obrigatoria": true, "pergunta": "O que você come no café da manhã?", "resposta": "Antes tomava só café preto adoçado correndo. Agora quero estruturar com ovos e fruta."}, {"identificador": "p08", "tipo": "text", "obrigatoria": true, "pergunta": "O que você come no almoço?", "resposta": "No escritório almoço em buffet a quilo (costumo colocar arroz, frango ou carne e pouca salada). Em casa faço o básico."}, {"identificador": "p09", "tipo": "text", "obrigatoria": true, "pergunta": "O que você come no lanche da tarde?", "resposta": "Geralmente café com bolacha recheada ou pão de queijo da cafeteria da empresa."}, {"identificador": "p10", "tipo": "text", "obrigatoria": true, "pergunta": "Como funciona seu intestino? Com que frequência você evacua?", "resposta": "Muito preso. Fico 3 a 4 dias sem ir ao banheiro, com dor, fezes ressecadas e barriga muito inchada."}, {"identificador": "p11", "tipo": "text", "obrigatoria": true, "pergunta": "Quanto de água você costuma beber por dia?", "resposta": "Pouquíssima, cerca de 1 litro no máximo. Esqueço de beber água na correria das reuniões."}, {"identificador": "p12", "tipo": "text", "obrigatoria": true, "pergunta": "Como está seu nível de energia durante o dia?", "resposta": "Acordo cansada e tenho muita sonolência pós-almoço. Dependo de cafeína o dia inteiro."}, {"identificador": "p13", "tipo": "text", "obrigatoria": true, "pergunta": "Qual motivo mais costuma influenciar você a comer?", "resposta": "Ansiedade, estresse e cansaço mental."}]}, {"id": 99002, "uuid": "camila-checkin-2026-10", "paciente": "T.P.F. (Demonstração)", "paciente_id": 99001, "paciente_telefone": "11988887766", "titulo_formulario": "Acompanhamento de Evolução (Check-in 1)", "respondido_em": "25/10/2026 11:15", "total_perguntas": 20, "perguntas_respondidas": 20, "perguntas_e_respostas": [{"identificador": "c01", "tipo": "radio", "obrigatoria": true, "pergunta": "O quanto você se dedicou nas últimas semanas?", "resposta": "5 - Dei o meu melhor (nota 9/10)"}, {"identificador": "c02", "tipo": "radio", "obrigatoria": true, "pergunta": "Como está sua aderência ao plano de refeições?", "resposta": "Estou conseguindo seguir tudo com muita tranquilidade e prazer."}, {"identificador": "c03", "tipo": "radio", "obrigatoria": true, "pergunta": "Tem pulado alguma refeição?", "resposta": "Não pulei nenhuma. O lanche da tarde proteico foi essencial para eliminar a fome noturna."}, {"identificador": "c04", "tipo": "radio", "obrigatoria": true, "pergunta": "Você tem ido ao banheiro diariamente?", "resposta": "Sim! Meu intestino regulou 100%. Estou evacuando todos os dias pela manhã sem esforço."}, {"identificador": "c05", "tipo": "radio", "obrigatoria": true, "pergunta": "Você sentiu desconforto abdominal, como gases ou inchaço nos últimos dias?", "resposta": "Praticamente zero. A barriga desinchou muito e me sinto super leve."}, {"identificador": "c06", "tipo": "radio", "obrigatoria": true, "pergunta": "Como você avaliaria a qualidade do seu sono esta semana?", "resposta": "Dormi muito bem em quase todas as noites. Sono profundo e reparador."}, {"identificador": "c07", "tipo": "radio", "obrigatoria": true, "pergunta": "Como está a sua disposição durante o dia?", "resposta": "Nota 8! Acordando com energia para o treino das 06h45 e sem sonolência à tarde."}, {"identificador": "c08", "tipo": "radio", "obrigatoria": true, "pergunta": "Você sentiu culpa ou arrependimento em relação a algo que comeu esta semana?", "resposta": "Não senti culpa. Aprendi a saborear meu chocolate 70% na sobremesa com paz."}, {"identificador": "c09", "tipo": "radio", "obrigatoria": true, "pergunta": "Você presta atenção nas texturas e nos sabores dos alimentos enquanto come?", "resposta": "Sim, passei a almoçar longe do computador e isso aumentou muito minha saciedade."}, {"identificador": "c10", "tipo": "text", "obrigatoria": true, "pergunta": "Você gostaria de fazer alguma alteração no seu planejamento alimentar?", "resposta": "Gostaria de orientação sobre o melhor horário para tomar a Creatina e opções de snacks salgados práticos para viagens a trabalho."}, {"identificador": "c11", "tipo": "text", "obrigatoria": true, "pergunta": "Tem alguma outra informação relevante que queira compartilhar com a sua nutri esta semana?", "resposta": "Thaý, me pesei hoje de manhã e a balança marcou 69,7 kg (-1,8 kg)! Minha calça favorita já fechou confortável e estou muito feliz e motivada!"}]}]};
-    const DEMO_SUMMARIES_TEMPLATE = {"T.P.F. (Demonstração)": {"badge": "Alta Adesão & Resultados (Demonstração)", "badgeColor": "#2e7d32", "baseline": {"objetivo": "Reeducação alimentar para emagrecimento sustentável (71,5kg → ~63kg), regularização do intestino preso crônico e controle da compulsão por doces.", "historico": "29 anos, 1,64m. Ganho de 4 kg no último ano por estresse e dietas restritivas do passado com efeito sanfona.", "queixas": "Cansaço matinal crônico, evacuação a cada 3 dias com dor/inchaço e fissura incontrolável por doces entre 16h e 18h no trabalho.", "rotina": "Arquiteta, rotina híbrida (escritório/home office). Treinos de musculação 3x a 4x/semana às 06h45 da manhã."}, "evolutionSummary": "T.P.F. apresentou excelente adesão ao plano. O trânsito intestinal normalizou (evacuação diária macia) com psyllium e 2,7L de água. A disposição matinal subiu, o lanche da tarde proteico reduziu os episódios de compulsão noturna e a balança baixou de 71,5 kg para 69,7 kg (-1,8 kg).", "vitorias": ["Intestino 100% regularizado: evacuações diárias macias e sem dor.", "Redução de 1,8 kg (71,5 kg → 69,7 kg) e -3 cm de cintura.", "Disposição para treinar musculação logo cedo às 06h45.", "Redução significativa da compulsão noturna e adaptação ao chocolate 70% na sobremesa."], "atencao": ["Atenção a escolhas em restaurante a quilo nos dias presenciais de escritório.", "Manter o ritmo da água (2,7L) nos finais de semana.", "Solicitou orientação sobre Whey, diferenciais e formas de uso."], "condutaSugerida": ""}};
+    const DEMO_PATIENTS_TEMPLATE = {"T.P.F.": [{"id": 99001, "uuid": "tatiana-pre-consulta-2026-10", "paciente": "T.P.F.", "paciente_id": 99001, "paciente_telefone": "11988887766", "titulo_formulario": "Formulário de Pré-Consulta", "respondido_em": "01/10/2026 19:40", "total_perguntas": 13, "perguntas_respondidas": 13, "perguntas_e_respostas": [{"identificador": "p01", "tipo": "text", "obrigatoria": true, "pergunta": "O que te fez buscar acompanhamento nutricional neste momento? O que você gostaria de melhorar além do peso?", "resposta": "Busco emagrecer de forma sustentável sem efeito sanfona. Quero ter mais disposição matinal, regular meu intestino que sempre foi travado e parar de descontar o estresse do trabalho em doces."}, {"identificador": "p02", "tipo": "text", "obrigatoria": true, "pergunta": "Você tem alguma doença já diagnosticada (De qualquer tipo)?", "resposta": "Não tenho nenhuma doença diagnosticada."}, {"identificador": "p03", "tipo": "text", "obrigatoria": true, "pergunta": "Você tem alguma alergia alimentar, intolerância ou doença celíaca?", "resposta": "Nenhuma alergia severa, mas percebo que leite puro me causa desconforto e gases."}, {"identificador": "p04", "tipo": "text", "obrigatoria": true, "pergunta": "Liste todos medicamentos e suplementos que faz uso", "resposta": "Anticoncepcional oral e vitamina D (2.000 UI)."}, {"identificador": "p05", "tipo": "text", "obrigatoria": true, "pergunta": "Qual é seu peso atual e sua altura? Se tiver um peso que deseja alcançar, pode informar também.", "resposta": "Altura 1,64m e peso atual 71,5 kg. Meta desejada em torno de 63 kg com saúde."}, {"identificador": "p06", "tipo": "text", "obrigatoria": true, "pergunta": "Como é sua rotina na semana?", "resposta": "Acordo 06h15, treino musculação às 06h45. Trabalho das 09h às 19h (híbrido). Chego em casa exausta e costumo pedir delivery se não tiver nada pronto."}, {"identificador": "p07", "tipo": "text", "obrigatoria": true, "pergunta": "O que você come no café da manhã?", "resposta": "Antes tomava só café preto adoçado correndo. Agora quero estruturar com ovos e fruta."}, {"identificador": "p08", "tipo": "text", "obrigatoria": true, "pergunta": "O que você come no almoço?", "resposta": "No escritório almoço em buffet a quilo (costumo colocar arroz, frango ou carne e pouca salada). Em casa faço o básico."}, {"identificador": "p09", "tipo": "text", "obrigatoria": true, "pergunta": "O que você come no lanche da tarde?", "resposta": "Geralmente café com bolacha recheada ou pão de queijo da cafeteria da empresa."}, {"identificador": "p10", "tipo": "text", "obrigatoria": true, "pergunta": "Como funciona seu intestino? Com que frequência você evacua?", "resposta": "Muito preso. Fico 3 a 4 dias sem ir ao banheiro, com dor, fezes ressecadas e barriga muito inchada."}, {"identificador": "p11", "tipo": "text", "obrigatoria": true, "pergunta": "Quanto de água você costuma beber por dia?", "resposta": "Pouquíssima, cerca de 1 litro no máximo. Esqueço de beber água na correria das reuniões."}, {"identificador": "p12", "tipo": "text", "obrigatoria": true, "pergunta": "Como está seu nível de energia durante o dia?", "resposta": "Acordo cansada e tenho muita sonolência pós-almoço. Dependo de cafeína o dia inteiro."}, {"identificador": "p13", "tipo": "text", "obrigatoria": true, "pergunta": "Qual motivo mais costuma influenciar você a comer?", "resposta": "Ansiedade, estresse e cansaço mental."}]}, {"id": 99002, "uuid": "tatiana-checkin-2026-10", "paciente": "T.P.F.", "paciente_id": 99001, "paciente_telefone": "11988887766", "titulo_formulario": "Acompanhamento de Evolução (Check-in 1)", "respondido_em": "25/10/2026 11:15", "total_perguntas": 11, "perguntas_respondidas": 11, "perguntas_e_respostas": [{"identificador": "c01", "tipo": "radio", "obrigatoria": true, "pergunta": "O quanto você se dedicou nas últimas semanas?", "resposta": "5 - Dei o meu melhor (nota 9/10)"}, {"identificador": "c02", "tipo": "radio", "obrigatoria": true, "pergunta": "Como está sua aderência ao plano de refeições?", "resposta": "Estou conseguindo seguir tudo com muita tranquilidade e prazer."}, {"identificador": "c03", "tipo": "radio", "obrigatoria": true, "pergunta": "Tem pulado alguma refeição?", "resposta": "Não pulei nenhuma. O lanche da tarde proteico foi essencial para eliminar a fome noturna."}, {"identificador": "c04", "tipo": "radio", "obrigatoria": true, "pergunta": "Você tem ido ao banheiro diariamente?", "resposta": "Sim! Meu intestino regulou 100%. Estou evacuando todos os dias pela manhã sem esforço."}, {"identificador": "c05", "tipo": "radio", "obrigatoria": true, "pergunta": "Você sentiu desconforto abdominal, como gases ou inchaço nos últimos dias?", "resposta": "Praticamente zero. A barriga desinchou muito e me sinto super leve."}, {"identificador": "c06", "tipo": "radio", "obrigatoria": true, "pergunta": "Como você avaliaria a qualidade do seu sono esta semana?", "resposta": "Dormi muito bem em quase todas as noites. Sono profundo e reparador."}, {"identificador": "c07", "tipo": "radio", "obrigatoria": true, "pergunta": "Como está a sua disposição durante o dia?", "resposta": "Nota 8! Acordando com energia para o treino das 06h45 e sem sonolência à tarde."}, {"identificador": "c08", "tipo": "radio", "obrigatoria": true, "pergunta": "Você sentiu culpa ou arrependimento em relação a algo que comeu esta semana?", "resposta": "Não senti culpa. Aprendi a saborear meu chocolate 70% na sobremesa com paz."}, {"identificador": "c09", "tipo": "radio", "obrigatoria": true, "pergunta": "Você presta atenção nas texturas e nos sabores dos alimentos enquanto come?", "resposta": "Sim, passei a almoçar longe do computador e isso aumentou muito minha saciedade."}, {"identificador": "c10", "tipo": "text", "obrigatoria": true, "pergunta": "Você gostaria de fazer alguma alteração no seu planejamento alimentar?", "resposta": "Gostaria de orientação sobre o melhor horário para tomar a Creatina e opções de snacks salgados práticos para viagens a trabalho."}, {"identificador": "c11", "tipo": "text", "obrigatoria": true, "pergunta": "Tem alguma outra informação relevante que queira compartilhar com a sua nutri esta semana?", "resposta": "Thaý, me pesei hoje de manhã e a balança marcou 69,7 kg (-1,8 kg)! Minha calça favorita já fechou confortável e estou muito feliz e motivada!"}]}]};
+    const DEMO_SUMMARIES_TEMPLATE = {"T.P.F.": {"badge": "Alta Adesão & Resultados", "badgeColor": "#2e7d32", "baseline": {"objetivo": "Reeducação alimentar para emagrecimento sustentável (71,5kg → ~63kg), regularização do intestino preso crônico e controle da compulsão por doces.", "historico": "29 anos, 1,64m. Ganho de 4 kg no último ano por estresse e dietas restritivas do passado com efeito sanfona.", "queixas": "Cansaço matinal crônico, evacuação a cada 3 dias com dor/inchaço e fissura incontrolável por doces entre 16h e 18h no trabalho.", "rotina": "Arquiteta, rotina híbrida (escritório/home office). Treinos de musculação 3x a 4x/semana às 06h45 da manhã."}, "evolutionSummary": "T.P.F. apresentou excelente adesão ao plano. O trânsito intestinal normalizou (evacuação diária macia) com psyllium e 2,7L de água. A disposição matinal subiu, o lanche da tarde proteico reduziu os episódios de compulsão noturna e a balança baixou de 71,5 kg para 69,7 kg (-1,8 kg).", "vitorias": ["Intestino 100% regularizado: evacuações diárias macias e sem dor.", "Redução de 1,8 kg (71,5 kg → 69,7 kg) e -3 cm de cintura.", "Disposição para treinar musculação logo cedo às 06h45.", "Redução significativa da compulsão noturna e adaptação ao chocolate 70% na sobremesa."], "atencao": ["Atenção a escolhas em restaurante a quilo nos dias presenciais de escritório.", "Manter o ritmo da água (2,7L) nos finais de semana.", "Solicitou orientação sobre o melhor horário para tomar Creatina e opções de snacks salgados para viagens."], "condutaSugerida": ""}};
     const patientsData = {};
     const clinicalSyntheses = {};
     
@@ -4147,7 +4155,7 @@ initControls();
     }
 
     function resetToDemonstrationData() {
-      if (confirm("Deseja realmente restaurar os dados originais de demonstração? Isso redefinirá as alterações não exportadas.")) {
+      if (confirm("Deseja realmente restaurar o prontuário inicial de exemplo? Isso redefinirá as alterações não exportadas.")) {
         for (const k in patientsData) delete patientsData[k];
         for (const k in clinicalSyntheses) delete clinicalSyntheses[k];
         Object.assign(patientsData, JSON.parse(JSON.stringify(DEFAULT_PATIENTS_BACKUP)));
@@ -4157,8 +4165,8 @@ initControls();
         Object.keys(patientsData).forEach(k => patientNames.push(k));
     
 initControls();
-        switchPatient("T.P.F. (Demonstração)");
-        showToast("Dados de demonstração restaurados!", "🔄");
+        switchPatient("T.P.F.");
+        showToast("Prontuário inicial restaurado!", "✓");
       }
     }
 
@@ -4421,18 +4429,18 @@ initControls();
 
       let html = '';
       html += '<div class="patient-card empty-state-card" style="text-align: center; padding: 56px 32px; max-width: 780px; margin: 32px auto;">';
-      html += '  <div style="font-size: 46px; margin-bottom: 12px;">📋</div>';
+      html += '  <div style="display: flex; justify-content: center; margin-bottom: 14px; color: var(--primary);"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></div>';
       html += '  <h2 style="font-family: var(--font-family-title); font-size: 26px; font-weight: 700; color: var(--primary-dark); margin-bottom: 10px;">';
       html += '    Nenhum Prontuário Ativo no Momento';
       html += '  </h2>';
       html += '  <p style="font-size: 15px; color: var(--text-muted); max-width: 540px; margin: 0 auto 36px; line-height: 1.6;">';
-      html += '    Os prontuários ficam salvos apenas localmente no seu navegador. Escolha uma opção abaixo para iniciar um novo atendimento ou carregar o modelo de demonstração:';
+      html += '    Os prontuários ficam salvos apenas localmente no seu navegador. Escolha uma opção abaixo para iniciar um novo atendimento ou carregar o prontuário de exemplo:';
       html += '  </p>';
       html += '  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; text-align: left; margin-bottom: 28px;">';
       
       // Card 1: Criar Novo Cadastro
       html += '    <div class="empty-action-card" onclick="openNewPatientModal()" style="background: var(--card-subtle-bg); border: 1.5px solid var(--border); border-radius: 16px; padding: 26px; cursor: pointer; transition: all 0.2s ease;">';
-      html += '      <div style="font-size: 30px; margin-bottom: 12px;">➕</div>';
+      html += '      <div style="margin-bottom: 12px; color: var(--primary);"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg></div>';
       html += '      <h3 style="font-family: var(--font-family-title); font-size: 17px; font-weight: 700; color: var(--primary-dark); margin-bottom: 8px;">';
       html += '        Criar Novo Cadastro';
       html += '      </h3>';
@@ -4440,21 +4448,21 @@ initControls();
       html += '        Cadastre um paciente para anexar questionários de pré-consulta, anamnese ou check-ins.';
       html += '      </p>';
       html += '      <button class="btn-import-patient-form" style="width: 100%; justify-content: center; pointer-events: none;">';
-      html += '        ➕ Cadastrar Paciente';
+      html += '        Cadastrar Paciente';
       html += '      </button>';
       html += '    </div>';
 
-      // Card 2: Restaurar Paciente Demonstração
+      // Card 2: Carregar Prontuário de Exemplo
       html += '    <div class="empty-action-card" onclick="restoreDemoWithoutConfirm()" style="background: var(--card-subtle-bg); border: 1.5px solid var(--border); border-radius: 16px; padding: 26px; cursor: pointer; transition: all 0.2s ease;">';
-      html += '      <div style="font-size: 30px; margin-bottom: 12px;">🔄</div>';
+      html += '      <div style="margin-bottom: 12px; color: var(--primary);"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></div>';
       html += '      <h3 style="font-family: var(--font-family-title); font-size: 17px; font-weight: 700; color: var(--primary-dark); margin-bottom: 8px;">';
-      html += '        Carregar Paciente Demonstração';
+      html += '        Carregar Prontuário de Exemplo';
       html += '      </h3>';
       html += '      <p style="font-size: 13.5px; color: var(--text-muted); line-height: 1.5; margin-bottom: 18px;">';
-      html += '        Carregue a paciente exemplo com histórico completo de consultas, sínteses e dados preenchidos para testar o painel.';
+      html += '        Carregue o prontuário preenchido com histórico de consultas e sínteses clínicas para explorar o fluxo do painel.';
       html += '      </p>';
       html += '      <button class="btn-action-secondary" style="width: 100%; justify-content: center; pointer-events: none;">';
-      html += '        ✨ Carregar Demonstração';
+      html += '        Carregar Prontuário';
       html += '      </button>';
       html += '    </div>';
 
@@ -4464,7 +4472,7 @@ initControls();
       html += '  <div style="border-top: 1px solid var(--border); padding-top: 20px; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">';
       html += '    <span style="font-size: 13.5px; color: var(--text-muted);">Já possui um arquivo de prontuários em seu computador?</span>';
       html += '    <button class="btn-action-ghost" onclick="openImportExportModal()" style="font-weight: 700; text-decoration: underline; cursor: pointer;">';
-      html += '      💾 Restaurar Cópia de Segurança (.json)';
+      html += '      Restaurar Cópia de Segurança (.json)';
       html += '    </button>';
       html += '  </div>';
 
@@ -4481,10 +4489,10 @@ initControls();
       saveToLocalStorage(false);
       patientNames.length = 0;
       Object.keys(patientsData).forEach(k => patientNames.push(k));
-      currentPatient = patientNames[0] || "T.P.F. (Demonstração)";
+      currentPatient = patientNames[0] || "T.P.F.";
       initControls();
       switchPatient(currentPatient);
-      showToast("Paciente demonstração restaurada com sucesso!", "🔄");
+      showToast("Prontuário de exemplo carregado com sucesso!", "✓");
     }
 
     function closeModalOnBg(e, modalId) {
