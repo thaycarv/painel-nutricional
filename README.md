@@ -28,7 +28,7 @@
   * [3. Barra de Ações Rápidas no Cabeçalho](#3-barra-de-ações-rápidas-no-cabeçalho)
   * [4. Exclusão de Formulários Enviados por Engano](#4-exclusão-de-formulários-enviados-por-engano)
   * [5. Sistema de Backup Portátil (JSON)](#5-sistema-de-backup-portátil-json)
-* [🎨 Estúdios de Design Visual (Modo: 1 / 2)](#-estúdios-de-design-visual-modo-1--2)
+* [🎨 Temas Visuais (Modo Claro e Escuro)](#-temas-visuais-modo-claro-e-escuro)
 * [💻 Arquitetura e Engenharia](#-arquitetura-e-engenharia)
 * [👩‍⚕️ Autoria & Contato](#️-autoria--contato)
 
@@ -147,20 +147,17 @@ O arquivo de backup é a garantia de portabilidade e proteção total dos seus d
 
 ---
 
-## 🎨 Estúdios de Design Visual (Modo: 1 / 2)
+## 🎨 Temas Visuais (Modo Claro e Escuro)
 
-O painel adota a estética exclusiva **Quiet Luxury**, combinando elegância atemporal, respiro visual e sofisticação médica inspirada em spas clínicos de bem-estar (*Aesop, Oura Ring e centros de longevidade*). 
+A interface utiliza paleta neutra de alto contraste e leitura confortável para uso prolongado em consultório. A profissional pode alternar instantaneamente entre os dois temas no cabeçalho pelo seletor **`Modo: 1 / 2`**:
 
-A profissional pode alternar instantaneamente entre os dois ambientes no cabeçalho através do seletor **`Modo: 1 / 2`**:
+* **Modo 1: Tema Claro (Padrão):**
+  - **Tipografia:** *Plus Jakarta Sans* em cabeçalhos e nomes de pacientes, combinada com *Outfit* para métricas e texto corrido.
+  - **Paleta:** Fundo em tom areia suave (`#F6F4EE`), cartões claros (`#FFFFFF` / `#FCFBF8`) e acentos em verde-eucalipto e argila.
 
-* 🧘 **Modo 1: Quiet Luxury (Claro, Padrão do Sistema):**
-  - **Atmosfera:** Serenidade, luminosidade suave e leitura confortável.
-  - **Tipografia:** *Plus Jakarta Sans* para o logotipo e nomes de pacientes (proporcionando modernismo clínico suíço de alta precisão), combinada com *Outfit* para métricas e leitura clínica fluida.
-  - **Paleta:** Fundo em tom pedra calcária/areia suave (`#F6F4EE`), cartões flutuantes em marfim perolado (`#FFFFFF` / `#FCFBF8`) e acentos refinados em eucalipto e argila.
-
-* 🌙 **Modo 2: Quiet Luxury Dark (Modo Escuro Nobre):**
-  - **Atmosfera:** O mesmo requinte e autoridade científica do Quiet Luxury com *Plus Jakarta Sans*, adaptado para ambientes escuros com acabamento aveludado (sem pretos chapados ou contrastes agressivos).
-  - **Paleta:** Fundo em ardósia carvão quente (`#161514`), cartões nobres (`#201F1D`), texto em marfim perolado (`#EDEAE3`) e acentos em dourado argila suave (`#C7A77D`) e verde sálvia (`#6E8B75`).
+* **Modo 2: Tema Escuro:**
+  - **Conforto visual:** Adaptado para ambientes com pouca luz, mantendo contraste legível sem preto puro.
+  - **Paleta:** Fundo em carvão escuro (`#161514`), cartões em grafite (`#201F1D`), texto claro (`#EDEAE3`) e acentos em ocre suave (`#C7A77D`) e verde sálvia (`#6E8B75`).
 
 ---
 
